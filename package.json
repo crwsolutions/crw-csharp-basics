@@ -1,0 +1,19 @@
+{
+  "name": "crw-presentation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Build-time bundler for a self-contained, offline reveal.js presentation from one-Markdown-file-per-slide sources.",
+  "scripts": {
+    "build": "node build.js --prod",
+    "build:dev": "node build.js --dev",
+    "watch": "node build.js --dev --watch"
+  },
+  "dependencies": {
+    "mermaid": "12.1.0",
+    "reveal.js": "6.0.2"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0"
+  }
+}
