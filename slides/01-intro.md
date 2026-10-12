@@ -1,4 +1,4 @@
-<span class="kicker">Proof of Concept</span>
+<span class="kicker">Programmeren</span>
 # C# Basics
 <span class="r-accent"></span>
 <p class="lead">A self-contained, offline reveal.js presentation built from Markdown.</p>

@@ -3,7 +3,7 @@
     Builds the self-contained, offline reveal.js presentation from Markdown slides.
 
 .DESCRIPTION
-    This is the build entry point for the presentation Proof of Concept.
+    This is the build entry point for the presentation.
 
     - Production:   .\build.ps1            -> output\presentation.html
     - Development:  .\build.ps1 -Dev       -> output\presentation.dev.html

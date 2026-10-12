@@ -1,4 +1,4 @@
-# C# Basics — static HTML presentation (Proof of Concept)
+# C# Basics — static HTML presentation
 
 A **build-time bundler** that turns a folder of Markdown slides into a single,
 self-contained, **offline** HTML presentation built on
