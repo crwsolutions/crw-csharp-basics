@@ -38,9 +38,11 @@ const outName = dev ? 'presentation.dev.html' : 'presentation.html';
 const LIB = {
   revealJs: join(NM, 'reveal.js', 'dist', 'reveal.js'),
   markdownJs: join(NM, 'reveal.js', 'dist', 'plugin', 'markdown.js'),
+  highlightJs: join(NM, 'reveal.js', 'dist', 'plugin', 'highlight.js'),
   mermaidJs: join(NM, 'mermaid', 'dist', 'mermaid.min.js'),
   revealCss: join(NM, 'reveal.js', 'dist', 'reveal.css'),
   resetCss: join(NM, 'reveal.js', 'dist', 'reset.css'),
+  highlightCss: join(NM, 'reveal.js', 'dist', 'plugin', 'highlight', 'monokai.css'),
 };
 for (const [k, p] of Object.entries(LIB)) {
   if (!existsSync(p)) {
@@ -149,8 +151,10 @@ const devCss = dev ? '<style>\n' + DEV_NAV_CSS + '\n</style>\n' : '';
 // theme and config are re-read per build so -Watch reflects every edit.
 const revealCss = read(LIB.revealCss);
 const resetCss = read(LIB.resetCss);
+const highlightCss = read(LIB.highlightCss);
 const revealJs = read(LIB.revealJs);
 const markdownJs = read(LIB.markdownJs);
+const highlightJs = read(LIB.highlightJs);
 const mermaidJs = read(LIB.mermaidJs);
 
 // The boot script. Kept free of backticks and ${ } so it can be emitted inside
@@ -165,7 +169,10 @@ const boot = [
   '  var CONFIG = {};',
   '  for (var k in CFG) { if (k !== "mermaid" && k !== "theme" && k !== "slidesDir" && k !== "title" && k !== "author") CONFIG[k] = CFG[k]; }',
   '  CONFIG.markdown = { smartypants: false, breaks: false };',
-  '  if (window.RevealMarkdown) { CONFIG.plugins = [ window.RevealMarkdown ]; }',
+  '  var plugins = [];',
+  '  if (window.RevealMarkdown) { plugins.push(window.RevealMarkdown); }',
+  '  if (window.RevealHighlight) { plugins.push(window.RevealHighlight); }',
+  '  if (plugins.length) { CONFIG.plugins = plugins; }',
   '',
   '  function whenGlobal(name, timeout, interval) {',
   '    return new Promise(function (resolve, reject) {',
@@ -295,6 +302,7 @@ function buildHtml() {
     '<style>' + resetCss + '</style>',
     '<style>' + revealCss + '</style>',
     '<style>' + themeCss + '</style>',
+    '<style>' + highlightCss + '</style>',
     devCss,
     '</head>',
     '<body>',
@@ -305,6 +313,7 @@ function buildHtml() {
     '</div>',
     '<script>' + revealJs + '</script>',
     '<script>' + markdownJs + '</script>',
+    '<script>' + highlightJs + '</script>',
     '<script type="module">' + mermaidJs + '</script>',
     '<script>' + bootJs + '</script>',
     '</body>',
