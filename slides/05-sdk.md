@@ -1,3 +1,5 @@
+<span class="kicker">programmeren</span>
+
 # Software Development Kit (SDK)
 
 - **Tools** — helpen je om je programma te bouwen, testen en uitvoeren.

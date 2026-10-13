@@ -1,3 +1,5 @@
+<span class="kicker">programmeren</span>
+
 # Wat is programmeren?
 
 > Programmeren is een computer stap voor stap vertellen wat hij moet doen.

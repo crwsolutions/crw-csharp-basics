@@ -1,3 +1,5 @@
+<span class="kicker">programmeren</span>
+
 # Wat heb je nodig?
 
 - **Computer** met besturingssysteem (OS): Windows, Linux, macOS
