@@ -6,8 +6,24 @@
 Maak een `Klant`-class en gebruik `static` en `var` om een klant te tonen.
 <!-- .element: class="lead" -->
 
-1. Maak een `Klant`-class met `Naam`, `Geboortedatum` en een `JarigOp()`-method
-2. Maak een `Klant`-object aan met jouw naam en geboortedatum
-3. Gebruik `var` voor al je variabelen
-4. Gebruik `Console.WriteLine` met string interpolatie om de klant te tonen
-5. Gebruik `DateTime.Now` om te tonen hoeveel jaar de klant dit jaar wordt
+**Maak een bestand `Klant.cs` aan met deze class:**
+
+```csharp
+class Klant
+{
+    public string Naam;
+    public DateTime Geboortedatum;
+
+    public int GeefLeeftijd()
+    {
+        var vandaag = DateTime.Now;
+        int leeftijd = vandaag.Year - Geboortedatum.Year;
+        if (vandaag.Month < Geboortedatum.Month ||
+           (vandaag.Month == Geboortedatum.Month && vandaag.Day < Geboortedatum.Day))
+        {
+            leeftijd--;
+        }
+        return leeftijd;
+    }
+}
+```

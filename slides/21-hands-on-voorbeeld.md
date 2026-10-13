@@ -3,33 +3,19 @@
 # Hands on — voorbeeld
 <span class="r-accent"></span>
 
-Zo kan het eruit zien.
+Zo kan `Program.cs` eruit zien.
 <!-- .element: class="lead" -->
 
-**`Klant.cs`**
-
-```csharp
-class Klant
-{
-    public string Naam;
-    public DateTime Geboortedatum;
-
-    public string JarigOp()
-    {
-        return $"{Naam} is jarig op {Geboortedatum:dd MMM}";
-    }
-}
-```
-
-**`Program.cs`**
+1. Maak een `Klant`-object aan met jouw naam en geboortedatum
+2. Gebruik `var` voor al je variabelen
+3. Gebruik `Console.WriteLine` met string interpolatie om de klant te tonen
+4. Gebruik `GeefLeeftijd()` om de leeftijd te berekenen
 
 ```csharp
 var klant = new Klant();
 klant.Naam = "Colin";
 klant.Geboortedatum = new DateTime(1985, 6, 24);
 
-var leeftijd = DateTime.Now.Year - klant.Geboortedatum.Year;
-
-Console.WriteLine(klant.JarigOp());
-Console.WriteLine($"Dit jaar wordt {klant.Naam} {leeftijd} jaar.");
+Console.WriteLine($"{klant.Naam} is {klant.GeefLeeftijd()} jaar.");
 ```
+<!-- .element: class="fragment" -->
