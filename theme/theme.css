@@ -243,7 +243,7 @@
 }
 
 /* ------------------------------------------------------------- misc util */
-.reveal .lead { font-size: 1.15em; color: var(--c-muted); }
+.reveal .lead { font-size: 1.15em; color: var(--c-muted); font-style: italic; }
 .reveal .kicker {
   text-transform: uppercase;
   letter-spacing: 0.14em;
