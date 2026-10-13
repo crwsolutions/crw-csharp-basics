@@ -11,10 +11,11 @@ Een **variabele** is een naam voor een waarde in het geheugen. Een **type** bepa
 - **Operators** — `+`, `-`, `*`, `/`, `==`, `!=`, …
 
 ```csharp
-int leeftijd = 25;
 string naam = "Colin";
-bool isVolwassen = leeftijd >= 18 // == true;
+int leeftijd = 25;
+bool isVolwassen = leeftijd >= 18;        // true
 
-int volgendJaar = leeftijd + 1;
-bool isJong = leeftijd < 30;
+decimal prijs = 9.99;
+int aantal = 3;
+decimal totaal = prijs * aantal;                // 29.97
 ```
