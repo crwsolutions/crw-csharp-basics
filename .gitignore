@@ -157,3 +157,4 @@ verify-dev.mjs
 verify-mermaid.mjs
 e2e-watch.mjs
 check.mjs
+browser-check.mjs

@@ -33,6 +33,14 @@ deck — only Node.js is needed on the machine that *builds* it.
 > (`getBBox`/`getComputedTextLength` are missing), so build-time SVG comes out
 > with a broken `viewBox`. Rendering in a real browser is what guarantees
 > correct layout. The end result is the same — every diagram is a real SVG.
+>
+> Two browser quirks are handled in the boot script in [build.js](build.js):
+> mermaid code blocks are tagged `no-highlight` (hljs has no `mermaid`
+> language and its auto-detect would otherwise rewrite the source with
+> `<span>` markup before mermaid reads it), and diagrams are rendered only
+> while their slide is visible (reveal hides inactive slides with
+> `display:none`, where mermaid's text measurement reports zeros and the
+> layout collapses).
 
 ---
 
@@ -178,7 +186,7 @@ deck — everything is inlined.
    `<script type="text/template">` (reveal's Markdown plugin parses these
    client-side, which is what keeps the file a single self-contained document).
 4. **Bundle** — emit one HTML file with the inlined `reveal.js`, the reveal
-   Markdown plugin, the mermaid library (as a `<script type="module">`), the
+   Markdown plugin, the mermaid library (as a classic `<script>`), the
    theme CSS, a small boot script, and the dev-only nav when `-Dev`.
 
 The inlined libraries are read straight from `node_modules` at build time, so a
@@ -187,10 +195,11 @@ vendor copy to keep in sync.
 
 ### Verifying a build
 
-A few throwaway scripts (git-ignored) exercise the generated file with jsdom:
-`verify.mjs` (structure + reveal/markdown init + offline self-containment),
-`verify-dev.mjs` (the "refresh keeps your slide" behavior), and
-`verify-mermaid.mjs` (that the deck's Mermaid source compiles to an SVG).
+A few throwaway scripts (git-ignored) exercise the generated file:
+`verify.mjs` (structure + reveal/markdown init + offline self-containment,
+via jsdom), `verify-dev.mjs` (the "refresh keeps your slide" behavior), and
+`verify-mermaid.mjs` (that the deck's Mermaid source is valid and compiles to
+an SVG, via jsdom).
 
 ```powershell
 node verify.mjs output/presentation.html
@@ -198,8 +207,15 @@ node verify-dev.mjs
 node verify-mermaid.mjs
 ```
 
-They confirm everything up to real SVG layout; the final visual check (Mermaid
-rendering, theme) is done by opening the deck in a browser.
+Those confirm everything up to real SVG layout. `browser-check.mjs` goes one
+step further: it opens the built deck in headless Chrome and checks the final
+DOM — both render paths (load-at-hash and navigating via `slidechanged`) —
+for a correctly laid-out mermaid SVG and working C# highlighting. Chrome
+needs to be on the machine.
+
+```powershell
+node browser-check.mjs
+```
 
 ---
 
@@ -216,11 +232,9 @@ rendering, theme) is done by opening the deck in a browser.
 ├─ slides/                # one Markdown file per slide
 │  ├─ 01-intro.md
 │  ├─ 02-agenda.md
-│  ├─ 03-architecture.md  # contains a ```mermaid diagram
-│  ├─ 04-graphics-1.md    # external SVG (embedded as data URI)
-│  ├─ 04-graphics-2.md    # inline SVG
-│  └─ assets/
-│     └─ pipeline.svg     # external asset embedded as a data URI
+│  ├─ 03-what-is-programming.md
+│  ├─ 04-what-do-you-need.md
+│  └─ 05-sdk.md           # contains a ```mermaid diagram
 ├─ output/                # GENERATED (git-ignored)
 │  ├─ presentation.html   # production deck
 │  └─ presentation.dev.html
