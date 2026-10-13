@@ -1,5 +1,5 @@
 {
-  "title": "C# Basics — Programmeren in C#",
+  "title": "C# Basics",
   "author": "Colin",
   "width": 1280,
   "height": 720,
@@ -19,9 +19,15 @@
   "theme": "theme/theme.css",
   "slidesDir": "slides",
   "mermaid": {
-    "theme": "default",
+    "theme": "neutral",
     "themeVariables": {
-      "fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+      "fontFamily": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "primaryColor": "#eef2ff",
+      "primaryTextColor": "#1b2540",
+      "primaryBorderColor": "#4f46e5",
+      "lineColor": "#5b6580",
+      "secondaryColor": "#f7f9fc",
+      "tertiaryColor": "#eef2f9"
     }
   }
 }

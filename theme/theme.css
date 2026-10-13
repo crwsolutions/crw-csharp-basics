@@ -224,12 +224,12 @@
    so reset the code-box look that reveal.css applies to `pre`. */
 .reveal pre.mermaid {
   box-shadow: none;
-  background: transparent;
-  padding: 0;
+  background: #fff;
+  padding: 12px;
   width: auto;
   margin: var(--r-block-margin) auto;
   font-size: inherit;
-  border-radius: 0;
+  border-radius: 8px;
 }
 .reveal pre.mermaid > svg {
   max-width: 92%;
