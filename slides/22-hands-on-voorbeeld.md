@@ -7,9 +7,8 @@ Zo kan `Program.cs` eruit zien.
 <!-- .element: class="lead" -->
 
 1. Maak een `Klant`-object aan met jouw naam en geboortedatum
-2. Gebruik `var` voor al je variabelen
-3. Gebruik `Console.WriteLine` met string interpolatie om de klant te tonen
-4. Gebruik `GeefLeeftijd()` om de leeftijd te berekenen
+2. Gebruik `Console.WriteLine` met string interpolatie om de klant te tonen
+3. Gebruik `GeefLeeftijd()` om de leeftijd te berekenen
 
 ```csharp
 var klant = new Klant();

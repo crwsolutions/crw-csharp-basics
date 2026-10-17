@@ -24,5 +24,5 @@ Klant klant = new Klant();
 klant.Naam = "Colin";
 klant.Geboortedatum = new DateTime(1985, 6, 24);
 
-string jarigOp = klant.JarigOp();  // Colin is jarig op 24 juni
+var jarigOp = klant.JarigOp();  // Colin is jarig op 24 juni
 ```
