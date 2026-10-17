@@ -1,4 +1,4 @@
-<span class="kicker">Object-georiënteerd</span>
+<span class="kicker">C# Basics</span>
 
 # Object-georiënteerd programmeren
 <span class="r-accent"></span>
