@@ -14,11 +14,6 @@ graph BT
 ```
 
 ```csharp
-void PrintLabel(ILabel item)
-{
-    Console.WriteLine(item.Label);
-}
-
 var klant = new Klant();
 klant.Id = 1;
 klant.Achternaam = "De Vries";
@@ -29,4 +24,10 @@ product.Naam = "Toets";
 
 PrintLabel(klant);    // 1 De Vries
 PrintLabel(product);  // P-100 Toets
+
+void PrintLabel(ILabel item)
+{
+    Console.WriteLine(item.Label);
+}
+
 ```
