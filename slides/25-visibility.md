@@ -13,7 +13,7 @@ Wie mag een eigenschap of method **zien**?
 ```csharp
 class Klant
 {
-    public string Naam;              // iedereen kan lezen/schrijven
+    public string Achternaam;        // iedereen kan lezen/schrijven
     protected string Intern;         // alleen Klant en classes die erven
     private string GeheimeCode;      // alleen Klant zelf
 }
