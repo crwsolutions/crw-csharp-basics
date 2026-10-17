@@ -3,7 +3,7 @@
 # Interface
 <span class="r-accent"></span>
 
-Een **interface** is een contract: het beschrijft *wat* een class kan, niet *hoe*. Verschillende classes kunnen hetzelfde contract implementeren.
+Een **interface** is een contract: het beschrijft *wat* een class kan, niet *hoe*. Verschillende classes kunnen hetzelfde contract implementeren (**polymorfisme**).
 <!-- .element: class="lead" -->
 
 ###### Syntax
