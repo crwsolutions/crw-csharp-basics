@@ -11,7 +11,7 @@ Maak een `Klant`-class en gebruik `static` en `var` om een klant te tonen.
 ```csharp
 class Klant
 {
-    public string Naam;
+    public string Achternaam;
     public DateTime Geboortedatum;
 
     public int GeefLeeftijd()
